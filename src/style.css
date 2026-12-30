@@ -1,0 +1,80 @@
+* { box-sizing:border-box }
+:root { --ivory:#fcf9ee; --gold:#f4d596; --edge:clamp(24px,4.05vw,85px); color-scheme:dark }
+body { background:#060c0c; color:var(--ivory); font-family:"Helvetica Neue",Arial,"PingFang SC",sans-serif; margin:0; user-select:none; -webkit-user-select:none; overscroll-behavior:none }
+main,canvas,#shade,#loading { position:fixed; inset:0; width:100%; height:100%; overflow:hidden; touch-action:none }
+#shade { pointer-events:none; background:linear-gradient(180deg,#0106064a,transparent 22%,transparent 64%,#01060875),radial-gradient(ellipse 52% 45% at left bottom,#0005,transparent) }
+header { position:absolute; left:var(--edge); right:var(--edge); top:max(4.8vh,env(safe-area-inset-top)); display:flex; align-items:center; justify-content:space-between; pointer-events:none }
+svg { fill:none; stroke:currentColor; stroke-linecap:round; stroke-width:1.6; overflow:visible }
+.wordmark,.actions,.waves,#hint,.kicker,#measure { display:flex; align-items:center }
+.wordmark { gap:16px; font-weight:500; letter-spacing:.34em; font-size:clamp(14px,1.16vw,20px); text-shadow:0 1px 10px #0005 }
+.wordmark svg { width:2.65em; stroke-width:2.25 }
+button { cursor:pointer; padding:0; color:inherit; font:inherit; border:0; background:transparent; -webkit-tap-highlight-color:transparent; pointer-events:auto }
+button:focus-visible { outline:1px solid var(--gold); outline-offset:4px }
+.actions { gap:12px }
+.actions button { width:44px; height:44px; border:1px solid #fffae45c; border-radius:50%; background:#09120e26; display:grid; place-items:center; transition:.3s; backdrop-filter:blur(10px) }
+.actions button:hover { background:#fffae430; border-color:#fffae4ad }
+.actions svg { width:18px }
+#expand[aria-pressed=true] svg { transform:scale(.75) }
+.waves { gap:2.6px; height:20px }
+.waves i { width:1.6px; border-radius:2px; background:currentColor; height:5px }
+.waves i:nth-child(2) { height:12px; animation-delay:-.3s }
+.waves i:nth-child(3) { height:17px; animation-delay:-.7s }
+.waves i:nth-child(4) { height:10px; animation-delay:-.15s }
+.waves i:last-child { height:7px; animation-delay:-.55s }
+[aria-pressed=true] .waves i { animation-name:wave; animation-duration:.75s; animation-iteration-count:infinite; animation-direction:alternate; background:var(--gold) }
+@keyframes wave { from{ transform:scaleY(.3) } to {transform:scaleY(1.25)} }
+.caption { position:absolute; bottom:max(8.4vh,46px); left:calc(var(--edge) + .9vw); pointer-events:none; text-shadow:0 2px 16px #0007 }
+.kicker { color:var(--gold); gap:14px; letter-spacing:.24em; font-size:clamp(11px,.86vw,14px); font-weight:500 }
+.kicker b { width:38px; height:1px; background:currentColor; opacity:.8 }
+h1 { font-family:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif; font-weight:500; line-height:1.12; letter-spacing:.09em; font-size:clamp(52px,min(5vw,9vh),94px); margin:.25em 0 .27em -.035em }
+p { margin:0; line-height:1.6; font-size:clamp(14px,1.07vw,19px); font-weight:400; letter-spacing:.1em; color:#fdfbf2cf }
+#hint { position:absolute; bottom:max(6vh,28px); left:50%; transform:translateX(-50%); gap:12px; padding:12px; color:#ffffffe0; font-size:12px; letter-spacing:.22em; text-shadow:0 1px 8px #0008; transition:opacity .45s }
+#hint.used:not(:focus-visible) { opacity:0; pointer-events:none }
+.mouse { border:1.3px solid currentColor; width:15px; height:23px; border-radius:9px; position:relative }
+.mouse:after { content:''; display:block; height:5px; width:2px; background:currentColor; margin:4px auto; animation:roll 1.9s infinite; border-radius:2px }
+@keyframes roll { 0%,100% { opacity:0 } 30% { opacity:1 } 75% { opacity:0; transform:translateY(7px) } }
+.mobile { display:none }
+#ruler { position:absolute; right:var(--edge); top:50%; height:min(49vh,550px); width:42px; transform:translateY(-50%); touch-action:none }
+#ticks { position:absolute; inset:0 0 0 auto; width:8px; background:repeating-linear-gradient(0deg,#fff8e756 0 1px,transparent 1px calc(100% / 48)); pointer-events:none }
+#ruler button { width:52px; height:12%; position:absolute; right:-12px; transform:translateY(-50%) }
+#ruler button:after { content:''; height:1px; width:19px; background:#fff9; position:absolute; right:12px; top:50% }
+#measure { position:absolute; right:0; transform:translateY(-50%); gap:12px; color:var(--gold); pointer-events:none; white-space:nowrap; text-shadow:0 1px 6px #000a; font:500 13px "SF Mono",Menlo,monospace; letter-spacing:.025em; font-variant-numeric:tabular-nums }
+#measure i { width:33px; height:2px; background:var(--gold); box-shadow:0 0 8px #ffe3a456 }
+#ruler button span { position:absolute; right:48px; top:50%; transform:translateY(-50%); opacity:0; font-size:12px; white-space:nowrap; letter-spacing:.12em; transition:opacity .16s; text-shadow:0 1px 6px #000 }
+#ruler button:is(:hover,:focus-visible) span { opacity:1 }
+#ruler:has(button:is(:hover,:focus-visible)) #size { opacity:0 }
+#loading,#error { background:#06120e; display:grid; place-items:center; transition:opacity .5s; pointer-events:none }
+#loading span { color:var(--gold); font:48px Georgia }
+#loading.ready { opacity:0 }
+#error { position:fixed; inset:0; padding:10vw; line-height:2 }
+#error[hidden] { display:none }
+@media (max-width:720px),(max-aspect-ratio:4/5) {
+  :root { --edge:6vw }
+  header { top:max(26px,env(safe-area-inset-top)) }
+  .actions button { width:36px; height:36px }
+  .actions { gap:8px }
+  .wordmark { font-size:13px; gap:10px; letter-spacing:.26em }
+  .caption { left:var(--edge); bottom:max(14vh,86px) }
+  #ruler { height:38vh; right:4vw; top:43% }
+  #measure { font-size:11px; gap:6px }
+  #measure i { width:23px }
+  #hint { bottom:max(3.5vh,env(safe-area-inset-bottom)) }
+  h1 { font-size:clamp(40px,11vw,62px) }
+  p { font-size:13px; letter-spacing:.05em }
+}
+@media (pointer:coarse) {
+  .desktop { display:none }
+  .mobile { display:inline }
+  .mouse { border:0; width:10px; height:10px; border-top:1px solid; border-left:1px solid; border-radius:0; transform:rotate(45deg) translateY(3px) }
+  .mouse:after { display:none }
+}
+@media (max-height:530px) {
+  .caption { bottom:5vh }
+  h1 { font-size:34px }
+  p { font-size:12px }
+  #hint { bottom:3vh }
+  .actions button { width:34px; height:34px }
+}
+@media (prefers-reduced-motion:reduce) {
+  * { animation:none!important; transition:none!important }
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#091511">
+<title>INFINITY · 无穷之境</title>
+<style>/* CSS */</style>
+</head>
+<body>
+<main aria-label="INFINITY 无限缩放之旅">
+  <canvas id="view" aria-label="滚动缩放，也可使用上下方向键或手指滑动"></canvas>
+  <div id="shade"></div>
+  <header>
+    <div class="wordmark">
+      <svg viewBox="0 0 54 28" aria-hidden="true">
+        <path d="M26.8 14C20 5.3 16.7 2.5 12 2.5a11.5 11.5 0 0 0 0 23C23 25.5 30 2.5 42 2.5a11.5 11.5 0 0 1 0 23c-5.1 0-9.4-4.7-11.8-7.7"/>
+        <path d="M6 14a6 6 0 0 1 6-6c7.5 0 15 18 26.8 17.2M48 14a6 6 0 0 1-6 6C34.6 20 27 2.3 15.2 2.8" opacity=".58"/>
+      </svg>INFINITY
+    </div>
+    <div class="actions">
+      <button id="sound" aria-label="开启环境音" aria-pressed="false" title="开启环境音">
+        <span class="waves"><i></i><i></i><i></i><i></i><i></i></span>
+      </button>
+      <button id="expand" aria-label="进入全屏" title="进入全屏">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 9V4q0-1 1-1h5m6 0h5q1 0 1 1v5m0 6v5q0 1-1 1h-5m-6 0H4q-1 0-1-1v-5"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <nav aria-label="尺度导航" id="ruler">
+    <div id="ticks"></div>
+    <div id="measure"><span id="size"></span><i></i></div>
+  </nav>
+  <section class="caption" aria-live="polite" aria-atomic="true">
+    <div class="kicker"><span id="number">01</span><b></b><span id="english">ANT</span></div>
+    <h1>蚂蚁</h1>
+    <p id="verse">一片草叶，便是它的整个世界。</p>
+  </section>
+  <button id="hint" aria-label="拉远至下一处">
+    <span class="mouse"></span><span class="desktop">滚动探索</span><span class="mobile">上滑探索</span>
+  </button>
+  <div id="loading"><span>∞</span></div>
+  <aside id="error" hidden>当前浏览器无法启动 WebGL 2。请开启硬件加速，或在新版 Safari、Chrome 中打开。</aside>
+</main>
+<!-- licenses -->
+<script>/* SCRIPT */</script>
+</body>
+</html>
